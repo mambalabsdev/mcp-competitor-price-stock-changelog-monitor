@@ -1,0 +1,46 @@
+{
+  "name": "mamba-competitor-price-stock-changelog-monitor",
+  "displayName": "Competitor Price, Stock, and Changelog Monitor",
+  "version": "1.0.2",
+  "description": "MCP server for Competitor Price, Stock, and Changelog Monitor. Watch competitor stores and SaaS sites and get only what changed since the last run: price, sale price, and stock per variant, new and removed products, plan prices, and changelog entries. Runs on Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/competitor-price-stock-changelog-monitor",
+  "repository": "https://github.com/mambalabsdev/mcp-competitor-price-stock-changelog-monitor",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "price-monitoring",
+    "competitor-monitoring",
+    "shopify",
+    "woocommerce"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/competitor-price-stock-changelog-monitor",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-competitor-price-stock-changelog-monitor/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-competitor-price-stock-changelog-monitor": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-competitor-price-stock-changelog-monitor@1.0.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
