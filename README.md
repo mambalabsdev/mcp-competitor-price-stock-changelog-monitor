@@ -61,7 +61,7 @@ Restart the client. The `monitor_competitor_changes` tool appears.
 
 ## Example prompts
 
-- "Watch deathwishcoffee.com and allbirds.com for price cuts of 10 percent or more and tell me what changed since last week."
+- "Watch allbirds.com and linear.app for price cuts of 10 percent or more and tell me what changed since last week."
 - "Did Notion or Linear change their pricing plans or ship anything new this week?"
 - "Which products went out of stock on gymshark.com since yesterday?"
 
@@ -72,7 +72,7 @@ Restart the client. The `monitor_competitor_changes` tool appears.
 ```json
 {
   "sites": [
-    "deathwishcoffee.com",
+    "allbirds.com",
     "linear.app"
   ],
   "state_key": "competitors-weekly",
@@ -86,7 +86,7 @@ Every buyer facing input of the actor, unchanged. Omitted inputs take the actor'
 
 | Input | Type | Description |
 |---|---|---|
-| `sites` | array | Competitor sites to watch, one per line: a domain (deathwishcoffee.com, linear.app) or a URL. A URL with a path is read as that page: a pricing page, a changelog page, or a product page. Up to 200 sites per run |
+| `sites` | array | Competitor sites to watch, one per line: a domain (allbirds.com, linear.app) or a URL. A URL with a path is read as that page: a pricing page, a changelog page, or a product page. Up to 200 sites per run |
 | `site_type` | string | auto (default) reads the public Shopify product feed or the WooCommerce Store API when the site has one, and otherwise reads the pricing and changelog pages it links to |
 | `watch` | array | Any of: prices, stock, products, plans, changelog. prices covers price and compare at price per variant; stock covers in stock and out of stock; products covers new and removed products; plans covers plan names and prices on a pricing page; changelog covers new changelog entries. Empty means all five |
 | `product_urls` | array | Product pages on a store that is not Shopify or WooCommerce. Each page is read for its schema.org Product price and availability |
@@ -112,7 +112,7 @@ Pay per event on Apify, billed to your Apify account. Prices in USD.
 | `snapshot-row`, one current variant, plan, or changelog entry on the first check of a site, returned only when include_snapshot is on | $0.001 | $0.00095 | $0.0009 | $0.00085 |
 | `apify-actor-start`, per run start | $0.0005 | $0.0005 | $0.0005 | $0.0005 |
 
-A site where nothing moved returns a free `no_change` row, and sites that cannot be read are free.
+Each `site_check` row also carries a digest: changes found this check by kind (`price_changes_found`, `stock_changes_found`, `product_changes_found`, `plan_changes_found`, `content_changes_found`) and `largest_price_change_pct`. A site where nothing moved returns a free `no_change` row, and sites that cannot be read are free.
 
 ## Your keys
 
